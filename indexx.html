@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>hey 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #fff0f6, #fffdf7);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #container {
+      position: relative;
+      text-align: center;
+      padding: 2rem;
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    #message {
+      font-size: 2.1rem;
+      color: #3a3a3a;
+      line-height: 1.4;
+      opacity: 1; /* 👈 IMPORTANT: visible by default */
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.2rem;
+      opacity: 0.4;
+      animation: floatUp linear infinite;
+      color: #ff9eb8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.5;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <div id="message"></div>
+  </div>
+
+<script>
+  const messages = [
+    "psst… hi Ry 😊",
+    "nothing important. just smiling a little.",
+    "do you ever get that soft feeling out of nowhere?",
+    "i blame you for my good mood.",
+    "tiny thought break: you’re cute.",
+    "no context. just vibes ✨",
+    "some days feel a little heart-shaped.",
+    "this minute feels nicer than the last one.",
+    "not a hint. not a reminder. just a thought.",
+    "you crossed my mind again. rude of you.",
+    "if today had a theme, it’d be soft.",
+    "hope you’re smiling. if not, borrow mine.",
+    "okay this is getting suspiciously sweet.",
+    "guess what’s coming up soon 💗",
+    "an important day (week) is coming up in Feb, Ry 🌸"
+  ];
+
+  const el = document.getElementById("message");
+  let index = 0;
+
+  // ✅ Show first message immediately
+  el.textContent = messages[index];
+  index++;
+
+  function showNext() {
+    el.style.opacity = 0;
+    el.style.transform = "translateY(10px)";
+
+    setTimeout(() => {
+      el.textContent = messages[index % messages.length];
+      el.style.opacity = 1;
+      el.style.transform = "translateY(0)";
+      index++;
+    }, 800);
+  }
+
+  setInterval(showNext, 10000); // every 10 seconds
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 10 + Math.random() * 6 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 16000);
+  }
+
+  setInterval(createHeart, 1400);
+</script>
+
+</body>
+</html>
